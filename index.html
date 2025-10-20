@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="User registration form"
+    />
+    <title>Registration Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @property --angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      @keyframes spin {
+        to {
+          --angle: 360deg;
+        }
+      }
+
+      .animated-border {
+        --border-color-1: #0ea5e9; /* cyan-500 */
+        --border-color-2: #6366f1; /* indigo-500 */
+        position: relative;
+        border: 2px solid transparent;
+        background-clip: padding-box; /* Ensures the background doesn't bleed into the border area */
+      }
+
+      .animated-border::before {
+        content: '';
+        position: absolute;
+        top: -2px; left: -2px; right: -2px; bottom: -2px;
+        background: conic-gradient(from var(--angle), transparent 25%, var(--border-color-1), var(--border-color-2), transparent 75%);
+        animation: spin 4s linear infinite;
+        z-index: -1;
+        border-radius: inherit; /* Match the parent's border-radius */
+      }
+      
+      body {
+        overflow: hidden; /* Prevent scrollbars from galaxy stars */
+      }
+      
+      .star {
+        position: fixed;
+        background-color: #FFD700; /* Gold */
+        border-radius: 50%;
+        box-shadow: 0 0 8px #FFD700, 0 0 12px #FFD700;
+        animation: twinkle 5s linear infinite alternate;
+        opacity: 0; /* Will be set by JS */
+      }
+
+      @keyframes twinkle {
+          from {
+              opacity: 0.2;
+              transform: scale(0.8);
+          }
+          to {
+              opacity: 0.9;
+              transform: scale(1.1);
+          }
+      }
+
+      .sprinkle-star {
+          position: fixed;
+          background-color: #FFD700;
+          border-radius: 50%;
+          box-shadow: 0 0 6px #FFD700;
+          animation: sprinkle-effect 0.7s ease-out forwards;
+          pointer-events: none;
+          z-index: 9999;
+      }
+
+      @keyframes sprinkle-effect {
+          0% {
+              transform: scale(0.5) translate(0, 0);
+              opacity: 1;
+          }
+          100% {
+              transform: scale(1) translate(var(--dx), var(--dy));
+              opacity: 0;
+          }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-gradient-to-br from-gray-900 via-black to-blue-900">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

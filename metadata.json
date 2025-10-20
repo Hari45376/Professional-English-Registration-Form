@@ -1,0 +1,5 @@
+{
+  "name": "Registration & Payment Form",
+  "description": "A web application to collect user registration details and then seamlessly redirect them to a payment page. User data is captured and intended to be sent to a Google Sheet via a web app script.",
+  "requestFramePermissions": []
+}
